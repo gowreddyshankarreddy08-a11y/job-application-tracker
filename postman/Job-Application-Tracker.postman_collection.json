@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Job Application Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all applications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications"
+      }
+    },
+    {
+      "name": "Create application",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Google\",\n  \"jobRole\": \"Java Developer\",\n  \"jobLocation\": \"Hyderabad\",\n  \"appliedDate\": \"2026-12-20\",\n  \"status\": \"APPLIED\",\n  \"jobLink\": \"https://careers.google.com/\",\n  \"notes\": \"Applied online\"\n}"
+        },
+        "url": "{{baseUrl}}/api/applications"
+      }
+    },
+    {
+      "name": "Get application by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications/1"
+      }
+    },
+    {
+      "name": "Update application",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Google\",\n  \"jobRole\": \"Java Developer\",\n  \"jobLocation\": \"Hyderabad\",\n  \"appliedDate\": \"2026-12-20\",\n  \"status\": \"INTERVIEW\",\n  \"jobLink\": \"https://careers.google.com/\",\n  \"notes\": \"Interview scheduled\"\n}"
+        },
+        "url": "{{baseUrl}}/api/applications/1"
+      }
+    },
+    {
+      "name": "Search by company",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications/search?company=Google"
+      }
+    },
+    {
+      "name": "Delete application",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/applications/1"
+      }
+    }
+  ]
+}
