@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track job applications, manage interviews, visualize pipeline analytics, and connect to the Spring Boot REST API or run directly in browser demo mode." />
+  <title>Job Application Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" data-nav="dashboard">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="3"></rect>
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <path d="m9 14 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">JobTracker</span>
+            <span class="brand-subtitle">Career Pipeline</span>
+          </div>
+        </a>
+        <button id="sidebarCloseBtn" class="icon-btn mobile-only" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Workspace</span>
+        <a href="#dashboard" class="nav-item active" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#applications" class="nav-item" data-nav="applications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span>Applications</span>
+          <span id="navCountAll" class="nav-badge">0</span>
+        </a>
+        <a href="#board" class="nav-item" data-nav="board">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
+          <span>Kanban Board</span>
+          <span id="navCountInterview" class="nav-badge nav-badge-amber" title="Active interviews">0</span>
+        </a>
+        <a href="#analytics" class="nav-item" data-nav="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 9v9M17 5v13"/></svg>
+          <span>Analytics</span>
+        </a>
+
+        <span class="nav-section-label">System</span>
+        <a href="#settings" class="nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z"/></svg>
+          <span>Settings &amp; API</span>
+        </a>
+        <a href="https://github.com/gowreddyshankarreddy08-a11y/job-application-tracker" target="_blank" rel="noopener noreferrer" class="nav-item nav-item-external">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          <span>GitHub Repo</span>
+          <svg class="external-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="modeStatusBtn" class="mode-card" type="button" title="Click to configure API or demo storage">
+          <span class="mode-dot" id="modeDot"></span>
+          <span class="mode-info">
+            <strong id="modeLabel">Checking API...</strong>
+            <small id="modeSub">Connecting to backend</small>
+          </span>
+        </button>
+
+        <div class="footer-row">
+          <button id="themeToggleBtn" class="btn-subtle" type="button" aria-label="Toggle color theme">
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <span class="shortcut-hint" title="Keyboard shortcuts">N · Add</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarOpenBtn" class="icon-btn mobile-only" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p id="pageSubtitle" class="page-subtitle">Overview of your active job search pipeline</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="globalSearchInput" type="search" placeholder="Search company, role, location..." autocomplete="off" aria-label="Search applications" />
+            <kbd>Ctrl K</kbd>
+          </div>
+          <button id="exportCsvTopBtn" class="btn btn-secondary desktop-only" type="button" title="Export applications to CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>Export</span>
+          </button>
+          <button id="addAppTopBtn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add Application</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Demo Mode Banner -->
+      <div id="demoBanner" class="demo-banner hidden" role="status">
+        <div class="demo-banner-text">
+          <span class="demo-pill">Browser Demo Mode</span>
+          <span>Running directly in your browser using <code>localStorage</code> with sample data — ideal for GitHub Pages. Connect your Spring Boot API anytime in Settings.</span>
+        </div>
+        <div class="demo-banner-actions">
+          <button id="bannerSettingsBtn" class="btn-link" type="button">Configure API</button>
+          <button id="bannerDismissBtn" class="icon-btn icon-btn-sm" type="button" aria-label="Dismiss banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Views Container -->
+      <main class="content">
+        <!-- VIEW: DASHBOARD -->
+        <section id="view-dashboard" class="view active" aria-label="Dashboard view">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="dashboard-grid-main">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Applications Over Time</h2>
+                  <p class="card-desc">Monthly application velocity across your search</p>
+                </div>
+                <span class="chip" id="timelineRangeChip">All time</span>
+              </div>
+              <div class="chart-wrap" id="timelineChart"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Status Breakdown</h2>
+                  <p class="card-desc">Click a status to view matching records</p>
+                </div>
+              </div>
+              <div class="donut-layout" id="statusDonut"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid-secondary">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Pipeline Conversion</h2>
+                  <p class="card-desc">How applications progress through each stage</p>
+                </div>
+              </div>
+              <div id="pipelineFunnel" class="funnel-wrap"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Action &amp; Follow-Up Queue</h2>
+                  <p class="card-desc">Active interviews &amp; applications older than 7 days</p>
+                </div>
+                <span class="chip chip-amber" id="followUpCountChip">0 items</span>
+              </div>
+              <div id="followUpList" class="activity-list"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Applications</h2>
+                <p class="card-desc">Latest entries added to your tracker</p>
+              </div>
+              <a href="#applications" class="btn-link" data-nav="applications">View all applications →</a>
+            </div>
+            <div id="recentAppsContainer" class="table-responsive"></div>
+          </article>
+        </section>
+
+        <!-- VIEW: APPLICATIONS TABLE -->
+        <section id="view-applications" class="view" aria-label="Applications table view">
+          <div class="card toolbar-card">
+            <div class="filter-pills" id="statusFilterPills" role="tablist" aria-label="Filter by status"></div>
+            <div class="toolbar-controls">
+              <select id="locationFilterSelect" class="input-select" aria-label="Filter by location">
+                <option value="">All locations</option>
+              </select>
+              <select id="sortSelect" class="input-select" aria-label="Sort applications">
+                <option value="date-desc">Newest first</option>
+                <option value="date-asc">Oldest first</option>
+                <option value="company-asc">Company A–Z</option>
+                <option value="company-desc">Company Z–A</option>
+                <option value="status">By status</option>
+              </select>
+              <button id="clearFiltersBtn" class="btn btn-secondary btn-sm hidden" type="button">Reset filters</button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="card-header table-card-header">
+              <div>
+                <h2 class="card-title">All Job Applications</h2>
+                <p class="card-desc" id="tableResultSummary">Showing 0 applications</p>
+              </div>
+              <div class="header-actions">
+                <button id="exportCsvTableBtn" class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+                <button id="exportJsonTableBtn" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
+                <button id="importJsonTriggerBtn" class="btn btn-secondary btn-sm" type="button">Import JSON</button>
+              </div>
+            </div>
+            <div id="applicationsTableContainer" class="table-responsive"></div>
+          </article>
+        </section>
+
+        <!-- VIEW: KANBAN BOARD -->
+        <section id="view-board" class="view" aria-label="Kanban board view">
+          <div class="board-intro">
+            <p class="board-hint">Drag and drop cards between columns to update status immediately, or click any card to inspect details.</p>
+            <div class="header-actions">
+              <select id="boardLocationFilter" class="input-select input-select-sm" aria-label="Filter board by location">
+                <option value="">All locations</option>
+              </select>
+            </div>
+          </div>
+          <div id="kanbanBoard" class="kanban-board"></div>
+        </section>
+
+        <!-- VIEW: ANALYTICS -->
+        <section id="view-analytics" class="view" aria-label="Analytics view">
+          <div class="kpi-grid" id="analyticsKpiGrid"></div>
+
+          <div class="dashboard-grid-main">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Top Hiring Locations</h2>
+                  <p class="card-desc">Where you are applying most frequently</p>
+                </div>
+              </div>
+              <div id="locationsChart" class="bars-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Application Activity by Weekday</h2>
+                  <p class="card-desc">Which days you submit the most applications</p>
+                </div>
+              </div>
+              <div id="weekdayChart" class="chart-wrap"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid-secondary">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Stage Summary Matrix</h2>
+                  <p class="card-desc">Counts, share of pipeline, and average age</p>
+                </div>
+                <button id="exportReportBtn" class="btn btn-secondary btn-sm" type="button">Download CSV Report</button>
+              </div>
+              <div id="stageMatrixContainer" class="table-responsive"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Popular Roles Applied</h2>
+                  <p class="card-desc">Breakdown by role title keywords</p>
+                </div>
+              </div>
+              <div id="rolesChart" class="bars-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW: SETTINGS & API GUIDE -->
+        <section id="view-settings" class="view" aria-label="Settings and API guide">
+          <div class="settings-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Data Source &amp; Spring Boot API</h2>
+                  <p class="card-desc">Switch seamlessly between your Spring Boot backend and browser demo storage</p>
+                </div>
+                <span id="settingsModeBadge" class="badge badge-applied">Auto</span>
+              </div>
+
+              <form id="apiConfigForm" class="settings-form">
+                <div class="form-group">
+                  <label class="form-label" for="storageModeSelect">Storage Mode</label>
+                  <select id="storageModeSelect" class="input-field">
+                    <option value="auto">Auto-detect (use Spring Boot API if running, else Browser Demo)</option>
+                    <option value="api">Force Spring Boot REST API</option>
+                    <option value="local">Browser Demo Mode (localStorage)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="apiBaseUrlInput">Spring Boot API Base URL</label>
+                  <input id="apiBaseUrlInput" class="input-field mono" type="url" placeholder="http://localhost:8080" />
+                  <p class="form-help">Leave blank to use same-origin <code>/api/applications</code> when served by Spring Boot.</p>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" type="submit">Save &amp; Reconnect</button>
+                  <button id="testApiBtn" class="btn btn-secondary" type="button">Test Connection</button>
+                </div>
+                <div id="apiTestResult" class="inline-feedback hidden" role="status"></div>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Backup &amp; Demo Data</h2>
+                  <p class="card-desc">Export, import, or reset your local browser records</p>
+                </div>
+              </div>
+              <div class="data-actions-grid">
+                <button id="settingsExportCsvBtn" class="action-tile" type="button">
+                  <strong>Export CSV</strong>
+                  <span>Spreadsheet-compatible report</span>
+                </button>
+                <button id="settingsExportJsonBtn" class="action-tile" type="button">
+                  <strong>Export JSON</strong>
+                  <span>Full backup matching API schema</span>
+                </button>
+                <button id="settingsImportJsonBtn" class="action-tile" type="button">
+                  <strong>Import JSON</strong>
+                  <span>Restore records from a backup file</span>
+                </button>
+                <button id="resetDemoBtn" class="action-tile" type="button">
+                  <strong>Load Sample Data</strong>
+                  <span>Seed realistic demo entries</span>
+                </button>
+                <button id="clearLocalBtn" class="action-tile action-tile-danger" type="button">
+                  <strong>Clear Browser Data</strong>
+                  <span>Remove all localStorage entries</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="card settings-span-2">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Spring Boot REST API Reference</h2>
+                  <p class="card-desc">Exact endpoints exposed by <code>JobApplicationController.java</code></p>
+                </div>
+                <a href="https://github.com/gowreddyshankarreddy08-a11y/job-application-tracker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open GitHub Repository</a>
+              </div>
+              <div class="endpoint-list">
+                <div class="endpoint-row"><span class="http-method http-get">GET</span><code>/api/applications</code><span>List all job applications</span></div>
+                <div class="endpoint-row"><span class="http-method http-get">GET</span><code>/api/applications/{id}</code><span>Retrieve a single application by ID</span></div>
+                <div class="endpoint-row"><span class="http-method http-post">POST</span><code>/api/applications</code><span>Create a new application (validated)</span></div>
+                <div class="endpoint-row"><span class="http-method http-put">PUT</span><code>/api/applications/{id}</code><span>Update an existing application</span></div>
+                <div class="endpoint-row"><span class="http-method http-delete">DELETE</span><code>/api/applications/{id}</code><span>Delete an application</span></div>
+                <div class="endpoint-row"><span class="http-method http-get">GET</span><code>/api/applications/search?company=Google</code><span>Case-insensitive company search</span></div>
+              </div>
+            </article>
+
+            <article class="card settings-span-2">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Run Locally or Open via GitHub Pages</h2>
+                  <p class="card-desc">Two ways to launch the full website</p>
+                </div>
+              </div>
+              <div class="guide-columns">
+                <div class="guide-box">
+                  <h3>1. Open via GitHub Pages (Static Demo Link)</h3>
+                  <ol>
+                    <li>Push the updated project to the <code>main</code> branch on GitHub.</li>
+                    <li>Open your repository <strong>Settings → Pages</strong>.</li>
+                    <li>Under <strong>Build and deployment → Source</strong>, select <strong>GitHub Actions</strong>.</li>
+                    <li>Wait ~1 minute for the <em>Deploy Website to GitHub Pages</em> action to turn green.</li>
+                    <li>Open <code>https://gowreddyshankarreddy08-a11y.github.io/job-application-tracker/</code>.</li>
+                  </ol>
+                </div>
+                <div class="guide-box">
+                  <h3>2. Run Full Stack (Spring Boot + H2 Database)</h3>
+                  <ol>
+                    <li>Open the project folder in IntelliJ IDEA, VS Code, or terminal.</li>
+                    <li>Run <code>mvn spring-boot:run</code> (or launch <code>JobTrackerApplication.java</code>).</li>
+                    <li>Open <code>http://localhost:8080</code> — the site auto-connects to <strong>Live API</strong> mode.</li>
+                    <li>Optional: inspect your H2 database at <code>http://localhost:8080/h2-console</code> (JDBC URL: <code>jdbc:h2:file:./data/jobtracker</code>, user: <code>sa</code>).</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Detail Drawer -->
+  <div id="detailDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="detailDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerCompanyTitle">
+    <div class="drawer-header">
+      <div class="drawer-identity">
+        <div id="drawerAvatar" class="company-avatar company-avatar-lg"></div>
+        <div>
+          <h2 id="drawerCompanyTitle" class="drawer-title">Company</h2>
+          <p id="drawerRoleSubtitle" class="drawer-subtitle">Role</p>
+        </div>
+      </div>
+      <button id="drawerCloseBtn" class="icon-btn" type="button" aria-label="Close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <button id="drawerDeleteBtn" class="btn btn-danger-outline" type="button">Delete</button>
+      <button id="drawerEditBtn" class="btn btn-primary" type="button">Edit Application</button>
+    </div>
+  </aside>
+
+  <!-- Add / Edit Application Modal -->
+  <div id="appModalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="appModalTitle" class="modal-title">Add Job Application</h2>
+          <p class="modal-subtitle">Track a new opportunity in your career pipeline</p>
+        </div>
+        <button id="appModalCloseBtn" class="icon-btn" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="appForm" novalidate>
+        <input type="hidden" id="fieldId" />
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fieldCompany">Company Name <span class="required">*</span></label>
+              <input id="fieldCompany" class="input-field" type="text" maxlength="120" placeholder="e.g., Google" required />
+              <span class="field-error" data-error="companyName"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fieldRole">Job Role <span class="required">*</span></label>
+              <input id="fieldRole" class="input-field" type="text" maxlength="120" placeholder="e.g., Java Developer" required />
+              <span class="field-error" data-error="jobRole"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fieldLocation">Location</label>
+              <input id="fieldLocation" class="input-field" type="text" maxlength="120" placeholder="e.g., Hyderabad / Remote" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fieldDate">Applied Date <span class="required">*</span></label>
+              <input id="fieldDate" class="input-field" type="date" required />
+              <span class="field-error" data-error="appliedDate"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fieldStatus">Status <span class="required">*</span></label>
+              <select id="fieldStatus" class="input-field" required>
+                <option value="APPLIED">Applied</option>
+                <option value="INTERVIEW">Interview</option>
+                <option value="OFFER">Offer</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+              <span class="field-error" data-error="status"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fieldLink">Job Posting URL</label>
+              <input id="fieldLink" class="input-field" type="url" placeholder="https://careers.company.com/job/123" />
+              <span class="field-error" data-error="jobLink"></span>
+            </div>
+            <div class="form-group form-span-2">
+              <label class="form-label" for="fieldNotes">Notes &amp; Prep Details</label>
+              <textarea id="fieldNotes" class="input-field input-textarea" rows="3" maxlength="1000" placeholder="Referral contact, interview round details, compensation range, follow-up reminders..."></textarea>
+            </div>
+          </div>
+          <div id="formServerError" class="inline-feedback feedback-error hidden" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button id="appModalCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="appModalSaveBtn" class="btn btn-primary" type="submit">Save Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Confirm Action</h2>
+        <button id="confirmCloseBtn" class="icon-btn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-text"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirmOkBtn" class="btn btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for JSON import -->
+  <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

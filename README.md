@@ -1,13 +1,22 @@
 # Job Application Tracker
 
-A beginner-friendly Java 17 and Spring Boot REST API project for tracking job applications. Built as a learning and portfolio project for Java/Spring Boot fresher interviews.
+A full-stack Java 17, Spring Boot, and modern web application for tracking job applications. Built as a learning and portfolio project for Java/Spring Boot fresher interviews.
+
+## Live Website (GitHub Pages)
+Once GitHub Pages is enabled in your repository settings (**Settings → Pages → Source: GitHub Actions**), your live website will be available at:
+
+`https://gowreddyshankarreddy08-a11y.github.io/job-application-tracker/`
+
+> **How dual-mode works:** When hosted on GitHub Pages, the website automatically runs in **Browser Demo Mode** (`localStorage` with realistic sample data) so every feature works interactively with zero backend setup. When run locally with Spring Boot (`http://localhost:8080`), it automatically switches to **Live Spring Boot API Mode** persisted in H2.
 
 ## Features
-- Add, view, update and delete job applications (CRUD)
-- Search applications by company name
-- Track status: `APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`
-- Validate required fields
-- Persist records locally using H2 file database
+- **Interactive Dashboard:** KPI cards, monthly application velocity chart, clickable status donut chart, pipeline conversion funnel, and smart follow-up queue
+- **Applications Table:** Instant search, status pill filters, location filter, sorting, inline status updates, detail slide-over drawer, and delete with undo
+- **Kanban Board:** Drag-and-drop cards across `APPLIED`, `INTERVIEW`, `OFFER`, and `REJECTED` columns (plus quick-move dropdown for mobile)
+- **Analytics Insights:** Top hiring locations, weekday activity chart, popular roles, and stage summary matrix
+- **Light & Dark Mode:** Clean responsive layout for desktop, tablet, and mobile
+- **Backup & Settings:** CSV/JSON export, JSON import, demo data reset, and custom Spring Boot API URL connector
+- **Backend REST API:** Full CRUD, company search, field validation, CORS support, and H2 file persistence
 
 ## Tech stack
 Java 17 · Spring Boot 3.4.5 · Spring Web · Spring Data JPA · Hibernate · H2 · Jakarta Validation · Maven
@@ -24,7 +33,7 @@ Java 17 · Spring Boot 3.4.5 · Spring Web · Spring Data JPA · Hibernate · H2
 1. Install JDK 17 and Maven.
 2. Open this folder in IntelliJ IDEA, Eclipse or VS Code.
 3. Run `mvn spring-boot:run` from the project root, or run `JobTrackerApplication.java` from your IDE.
-4. The API starts at `http://localhost:8080`.
+4. Open `http://localhost:8080` in your browser to use the full website connected to the Spring Boot REST API and H2 database.
 
 ## API endpoints
 
@@ -65,13 +74,20 @@ The local `data/` directory is excluded from Git.
 
 ## Project structure
 ```text
+.github/workflows/pages.yml
 src/main/java/com/example/jobtracker/
 ├── JobTrackerApplication.java
+├── controller/ApiExceptionHandler.java
 ├── controller/JobApplicationController.java
 ├── model/JobApplication.java
 ├── model/ApplicationStatus.java
 ├── repository/JobApplicationRepository.java
 └── service/JobApplicationService.java
+src/main/resources/static/
+├── index.html
+├── styles.css
+├── app.js
+└── favicon.svg
 ```
 
 ## Concepts demonstrated
@@ -92,6 +108,6 @@ src/main/java/com/example/jobtracker/
 - Applied layered architecture and request validation for maintainable code.
 
 ## Future enhancements
-Frontend with HTML/CSS/JavaScript, MySQL migration, Spring Security login, pagination, integration tests and cloud deployment.
+MySQL/PostgreSQL migration, Spring Security login, pagination, integration tests, and cloud deployment of the Spring Boot API.
 
-> Educational project: authentication, authorization, frontend and production database configuration are not included.
+> Educational project: authentication, authorization, and production database configuration are not included.
